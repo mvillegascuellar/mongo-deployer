@@ -6,6 +6,8 @@ package cmd
 import (
 	"os"
 
+	"github.com/mvillegascuellar/mongo-deployer/defaults"
+	"github.com/mvillegascuellar/mongo-deployer/globals"
 	"github.com/spf13/cobra"
 )
 
@@ -34,8 +36,10 @@ func init() {
 	// will be global for your application.
 
 	// rootCmd.PersistentFlags().StringVar(&cfgFile, "config", "", "config file (default is $HOME/.mongo-deployer.yaml)")
+	rootCmd.PersistentFlags().StringP(globals.SandboxHomeLabel, "", defaults.SandboxHome, "Sandbox home folder")
+	rootCmd.PersistentFlags().StringP(globals.SandboxBinaryLabel, "", defaults.SandboxBinary, "Binary repository")
 
 	// Cobra also supports local flags, which will only run
 	// when this action is called directly.
-	rootCmd.Flags().BoolP("toggle", "t", false, "Help message for toggle")
+	//rootCmd.Flags().BoolP("toggle", "t", false, "Help message for toggle")
 }
